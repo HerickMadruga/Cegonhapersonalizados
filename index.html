@@ -236,10 +236,11 @@ var GEN="Personalização sob encomenda: informe nome, tema e cores.";
 var ADULT=["P","M","G","GG","XG","G1","G2","G3","G4","G5"],KIDS=["1","2","3","4","6","8","10","12","14","16"];
 var MA={P:"65|50",M:"68|53",G:"72|55",GG:"74|57",XG:"76|60",G1:"80|63",G2:"82|66",G3:"84|69",G4:"84|72",G5:"86|75"};
 var MK={"1":"30|28","2":"35|30","3":"40|33","4":"45|36","6":"49|38","8":"52|40","10":"55|42","12":"57|44","14":"60|46","16":"62|48"};
+var CT={"Branca":"Branca","Amarela":"Clara","Rosa bebê":"Clara","Azul bebê":"Clara","Verde claro":"Clara","Lilás":"Clara","Cinza mescla":"Clara","Rosa pink":"Clara","Preta":"Escura","Azul marinho":"Escura","Azul royal":"Escura","Vermelha":"Escura","Verde bandeira":"Escura","Roxa":"Escura","Laranja":"Escura","Grafite":"Escura"};
 function camP(s){var c=s[0],t=s[2];
 if(s[1]=="Infantil"){return t=="1"?0:(+t<=8?35:40)}
 var k=["XG","G1","G2"].indexOf(t)>-1?1:(["G3","G4","G5"].indexOf(t)>-1?2:0);
-return {"Branca":[45,52,60],"Colorida clara":[50,58,65],"Escura/preta":[65,70,75]}[c][k]}
+return {"Branca":[45,52,60],"Clara":[50,58,65],"Escura":[65,70,75]}[CT[c]||"Clara"][k]}
 function camM(s){var m=(s[1]=="Infantil"?MK:MA)[s[2]];if(!m)return"";var a=m.split("|");
 return "Tamanho "+s[2]+": altura "+a[0]+" cm | largura "+a[1]+" cm. As medidas podem variar até 1 cm."}
 var P=[
@@ -265,8 +266,8 @@ var P=[
 ["Quebra-cabeça","Tamanho 22x32cm",20,"Festa e brindes","🧩",0,["Quebra-cabeça personalizado 22x32cm",GEN]],
 ["Calendários","",0,"Festa e brindes","📅",0,["Calendário personalizado. Valor combinado no WhatsApp",GEN]],
 ["Canecas e xícaras","Escolha o modelo",0,"Canecas e copos","☕",0,["Branca R$ 35,00 | alça colorida R$ 45,00","Mágica R$ 55,00 | chop R$ 55,00","Alumínio R$ 45,00 | plástico R$ 23,00","Xícara e pires R$ 40,00",GEN],[{k:"Modelo",pr:1,v:[["Caneca branca",35],["Caneca com alça colorida",45],["Caneca mágica",55],["Caneca chop",55],["Caneca de alumínio",45],["Caneca de plástico",23],["Xícara e pires",40]]}]],
-["Squeeze + toalhinha","Uma garrafa e uma toalhinha",58,"Canecas e copos","🧴",0,["Uma garrafa e uma toalhinha por R$ 58,00",GEN]],
-["Camisetas","Escolha cor, público e tamanho",35,"Roupas","👕",0,["Brancas: P ao GG R$ 45 | XG, G1, G2 R$ 52 | G3, G4, G5 R$ 60","Coloridas claras: P ao GG R$ 50 | XG, G1, G2 R$ 58 | G3, G4, G5 R$ 65","Escuras/pretas: P ao GG R$ 65 | XG, G1, G2 R$ 70 | G3, G4, G5 R$ 75","Infantil: tamanhos 2 ao 8 R$ 35 | 10 ao 16 R$ 40","Cor exata da camiseta (colorida): informe na personalização",GEN],[{k:"Cor",v:["Branca","Colorida clara","Escura/preta"]},{k:"Público",v:["Adulto","Infantil"]},{k:"Tamanho",dep:function(s){return s[1]=="Infantil"?KIDS:ADULT}}],0,camP,camM],
+["Garrafa + toalhinha","Garrafa (squeeze) e toalhinha",58,"Canecas e copos","🧴",0,["Uma garrafa (squeeze) e uma toalhinha por R$ 58,00",GEN]],
+["Camisetas","Escolha cor, público e tamanho",35,"Roupas","👕",0,["Brancas: P ao GG R$ 45 | XG, G1, G2 R$ 52 | G3, G4, G5 R$ 60","Coloridas claras: P ao GG R$ 50 | XG, G1, G2 R$ 58 | G3, G4, G5 R$ 65","Escuras/pretas: P ao GG R$ 65 | XG, G1, G2 R$ 70 | G3, G4, G5 R$ 75","Infantil: tamanhos 2 ao 8 R$ 35 | 10 ao 16 R$ 40","Escolha a cor da camiseta: o valor muda conforme a cor (branca, clara ou escura)",GEN],[{k:"Cor da camiseta",v:Object.keys(CT)},{k:"Público",v:["Adulto","Infantil"]},{k:"Tamanho",dep:function(s){return s[1]=="Infantil"?KIDS:ADULT}}],0,camP,camM],
 ["Moletom","",0,"Roupas","🧥",0,["Moletom personalizado. Valor combinado no WhatsApp",GEN]],
 ["Touca de bebê","",35,"Bebê","👶",0,["Touca de bebê personalizada com nome",GEN]],
 ["Prendedor de bico","",17,"Bebê","🍼",0,["Prendedor de bico personalizado",GEN]],
